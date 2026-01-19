@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StoREAD</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header>
+    <h1>StoREAD</h1>
+</header>
+
+<div class="feed">
+
+    <% if (posts.length === 0) { %>
+        <p style="text-align:center;">No stories yet</p>
+    <% } %>
+
+    <% posts.forEach(post => { %>
+
+        <a href="/story/<%= post.id %>" class="card">
+
+            <img src="<%= post.thumbnail %>">
+
+            <h3><%= post.title %></h3>
+
+        </a>
+
+    <% }) %>
+
+</div>
+
+<a href="create" class="a">✚</a>
+
+</body>
+</html>

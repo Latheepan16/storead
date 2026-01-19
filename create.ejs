@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create | StoREAD</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="editor-box">
+
+    <h2>Create Story</h2>
+
+    <form action="/create" method="POST" enctype="multipart/form-data">
+
+        <!-- TITLE -->
+        <input
+            type="text"
+            name="title"
+            placeholder="Story title"
+            class="title-input"
+            required
+        >
+
+        <!-- THUMBNAIL -->
+        <label class="label">Thumbnail image</label>
+        <input type="file" name="thumbnail" required>
+
+        <!-- EDITOR -->
+        <div id="editor" contenteditable="true" class="editor">
+            Start writing your story...
+        </div>
+
+        <input type="hidden" name="content" id="content">
+
+        <!-- STORY IMAGES -->
+        <input type="file" id="imgInput" name="images" multiple hidden>
+
+        <div class="tools">
+            <button type="button" id="addImg">➕ Add Images</button>
+            <button type="submit">Publish</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+const editor = document.getElementById("editor");
+const content = document.getElementById("content");
+const imgInput = document.getElementById("imgInput");
+const addImg = document.getElementById("addImg");
+
+let imagePlaceholders = [];
+
+addImg.onclick = () => imgInput.click();
+
+imgInput.onchange = () => {
+    [...imgInput.files].forEach((file, index) => {
+
+        // preview only (not stored in content)
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.style.maxWidth = "100%";
+        img.style.margin = "10px 0";
+
+        editor.appendChild(img);
+
+        // placeholder text
+        imagePlaceholders.push("{{image}}");
+    });
+};
+
+document.querySelector("form").onsubmit = () => {
+    // text only
+    content.value = editor.innerText;
+};
+</script>
+
+
+</body>
+</html>
